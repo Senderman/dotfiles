@@ -5,26 +5,15 @@ copy-command = "wl-copy"
 output-filename = "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 early-exit = true
 disable-notifications = true
-default-hide-toolbars = false
-default-fill-shapes = false
-primary-highlighter = "block"
 
 [keybinds]
-pointer = "p"
-crop = "c"
-brush = "b"
-line = "l"
-arrow = "a"
-rectangle = "r"
-ellipse = "e"
-text = "t"
-marker = "m"
-blur = "u"
-highlight = "h"
+
+"l" = "line"
+"a" = "arrow"
 
 [font]
-family="Noto Sans"
-style="Regular"
+family = "Noto Sans"
+style = "Regular"
 fallback = [
     "Noto Sans CJK JP"
 ]
