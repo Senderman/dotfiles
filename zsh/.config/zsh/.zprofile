@@ -44,7 +44,6 @@ export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/ssh-agent.sock"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/dbus.sock"
 export SCREENDIR="${XDG_RUNTIME_DIR}/screens"
 export MPD_HOST="${XDG_RUNTIME_DIR}/mpd.sock"
-export CLIPHIST_DB_PATH="${XDG_RUNTIME_DIR}/cliphist"
 
 # User preferences
 export EDITOR=nvim
