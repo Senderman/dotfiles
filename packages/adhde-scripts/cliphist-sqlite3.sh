@@ -67,9 +67,9 @@ Usage: cliphist-sqlite3 [command]
     Newlines are replaced with spaces.
 
   decode - will read stdin, split it by TAB, take the first field as entry ID, and output the content of this entry unmodified.
-   Meant to be used as follows:
+    Meant to be used as follows:
 
-   cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy
+    cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy
 
   delete - same as decode, but will silently delete the entry with the given entry ID
 
