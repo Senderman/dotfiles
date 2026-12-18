@@ -2,4 +2,4 @@
 
 fdmove -c 2 1
 
-wl-paste --watch cliphist store
+wl-paste --type text --watch cliphist-sqlite3 store
