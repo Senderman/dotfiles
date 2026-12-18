@@ -3,7 +3,7 @@
 fdmove -c 2 1
 
 importas -S XDG_RUNTIME_DIR
-elglob MANGO_INSTANCE_SIGNATURE ${XDG_RUNTIME_DIR}/mango-*.sock
-export MANGO_INSTANCE_SIGNATURE $MANGO_INSTANCE_SIGNATURE
+backtick -E MANGO_PID { pipeline { s6 proc status mangowm-srv } cut -d " " -f 4 }
+export MANGO_INSTANCE_SIGNATURE ${XDG_RUNTIME_DIR}/mango-${MANGO_PID}.sock
 
 waybar
