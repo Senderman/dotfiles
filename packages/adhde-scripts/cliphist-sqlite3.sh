@@ -1,31 +1,36 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
 # Simple rewrite of https://github.com/sentriz/cliphist in bash+sqlite3. Images are not supported (not sure if I want to implement it)
 
 dbpath="${XDG_RUNTIME_DIR}/cliphist.db"
 
+create_tmpfile() {
+    tmpfile="$(mktemp "${XDG_RUNTIME_DIR}/cliphist.XXXXXX")"
+    trap 'rm -f -- "${tmpfile}"' EXIT
+}
+
 store() {
     # See man wl-paste
-    if [ "$CLIPBOARD_STATE" != "data" ]; then
-        exit 0
-    fi
+    [ "${CLIPBOARD_STATE}" = "data" ] || exit 0
+
+    create_tmpfile
+    cat > "${tmpfile}"
+    size="$(wc -c < "${tmpfile}")"
+    [ "${size}" -gt 0 ] || exit 0
+
     sqlite3 "$dbpath" 'CREATE TABLE IF NOT EXISTS clipboard(content TEXT UNIQUE, date INTEGER)'
-    content="$(cat /dev/stdin)"
-    if [ -z "$content" ]; then
-        exit 0
-    fi
-    # Escape single-quotes
-    content="${content//\'/\'\'}"
-    sqlite3 "$dbpath" "INSERT OR REPLACE INTO clipboard VALUES('$content', unixepoch())"
+    sqlite3 "$dbpath" "INSERT OR REPLACE INTO clipboard VALUES(readfile('$tmpfile'), unixepoch())"
 }
 
 list() {
-    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(content, char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
+    # replace tabs and newlines with spaces in preview to not to break tools such as fuzzel
+    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(substr(content, 1, 300), char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
 }
 
 decode(){
     rowid="$(cut -f1 < /dev/stdin)"
-    sqlite3 -cmd ".mode list --charlimit 0 --linelimit 0" "$dbpath" "SELECT content FROM clipboard WHERE rowid = ${rowid}"
+    # sqlite3 adds a newline even if not present, remove with printf
+    printf '%s' sqlite3 -cmd ".mode list --charlimit 0 --linelimit 0" "$dbpath" "SELECT content FROM clipboard WHERE rowid = ${rowid}"
 }
 
 delete(){
@@ -49,7 +54,7 @@ TL;DR
 
   To select a clipboard history entry, run:
 
-  cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy -n
+  cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy
 
 
 Usage: cliphist-sqlite3 [command]
@@ -64,12 +69,12 @@ Usage: cliphist-sqlite3 [command]
     WARNING: The script does not support images, so please make sure to run wl-paste with --type text !!!
 
   list - list history entries, ordered by the most recent. The output format is ENTRY_ID + TAB + content.
-    Tabs and newlines are replaced with spaces.
+    Tabs and newlines are replaced with spaces. Only first 300 characters of each entry are shown.
 
   decode - will read stdin, split it by TAB, take the first field as entry ID, and output the content of this entry unmodified.
     Meant to be used as follows:
 
-    cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy -n
+    cliphist-sqlite3 list | fuzzel -d --with-nth 2 --accept-nth 1 --width 60 --no-sort --mesg "Clipboard history" | cliphist-sqlite3 decode | wl-copy
 
   delete - same as decode, but will silently delete the entry with the given entry ID
 
