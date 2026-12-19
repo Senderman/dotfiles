@@ -1,6 +1,6 @@
 #!/bin/sh
 
-# Simple rewrite of https://github.com/sentriz/cliphist in bash+sqlite3. Images are not supported (not sure if I want to implement it)
+# Simple rewrite of https://github.com/sentriz/cliphist in sqlite3. Images are not supported (not sure if I want to implement it)
 
 dbpath="${XDG_RUNTIME_DIR}/cliphist.db"
 
@@ -29,8 +29,8 @@ list() {
 
 decode(){
     rowid="$(cut -f1 < /dev/stdin)"
-    # sqlite3 adds a newline even if not present, remove with printf
-    printf '%s' sqlite3 -cmd ".mode list --charlimit 0 --linelimit 0" "$dbpath" "SELECT content FROM clipboard WHERE rowid = ${rowid}"
+    # sqlite3 adds a newline in the output. So we convert the output to hex (and \n would be AFTER the hex value), and then ignore it by decoding the hex value back
+    sqlite3 -cmd ".mode list --charlimit 0 --linelimit 0" "$dbpath" "SELECT hex(content) FROM clipboard WHERE rowid = ${rowid}" | basenc --base16 -d
 }
 
 delete(){
@@ -44,7 +44,7 @@ wipe() {
 
 help() {
 cat << EOF
-cliphist-sqlite3 - rewrite of https://github.com/sentriz/cliphist in bash+sqlite3
+cliphist-sqlite3 - rewrite of https://github.com/sentriz/cliphist in sqlite3
 
 TL;DR
 
