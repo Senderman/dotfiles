@@ -23,14 +23,14 @@ store() {
 }
 
 list() {
-    # replace tabs and newlines with spaces in preview to not to break tools such as fuzzel
-    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(substr(content, 1, 300), char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
+    # replace tabs and newlines with spaces in preview to not to break tools such as fuzzel. Also we cast blob content to text before substr to substr by chars, not bytes
+    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(substr(cast(content as text), 1, 300), char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
 }
 
 decode(){
     rowid="$(cut -f1 < /dev/stdin)"
-    # sqlite3 adds a newline in the output. So we convert the output to hex (and \n would be AFTER the hex value), and then ignore it by decoding the hex value back
-    sqlite3 -cmd ".mode list --charlimit 0 --linelimit 0" "$dbpath" "SELECT hex(content) FROM clipboard WHERE rowid = ${rowid}" | basenc --base16 -d
+    # sqlite3 adds a newline in the output. So we convert the output to hex (and \n would be AFTER the hex value), and then ignore it by decoding the hex value back (basenc will skip the trailing \n)
+    sqlite3 "$dbpath" "SELECT hex(content) FROM clipboard WHERE rowid = ${rowid}" | basenc --base16 -d
 }
 
 delete(){
