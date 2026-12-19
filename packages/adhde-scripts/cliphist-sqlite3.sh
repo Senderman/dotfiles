@@ -19,12 +19,13 @@ store() {
     [ "${size}" -gt 0 ] || exit 0
 
     sqlite3 "$dbpath" 'CREATE TABLE IF NOT EXISTS clipboard(content TEXT UNIQUE, date INTEGER)'
-    sqlite3 "$dbpath" "INSERT OR REPLACE INTO clipboard VALUES(readfile('$tmpfile'), unixepoch())"
+    # readfile() returns blob, we want text
+    sqlite3 "$dbpath" "INSERT OR REPLACE INTO clipboard VALUES(cast(readfile('$tmpfile') AS text), unixepoch())"
 }
 
 list() {
-    # replace tabs and newlines with spaces in preview to not to break tools such as fuzzel. Also we cast blob content to text before substr to substr by chars, not bytes
-    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(substr(cast(content as text), 1, 300), char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
+    # replace tabs and newlines with spaces in preview to not to break tools such as fuzzel.
+    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(substr(content, 1, 300), char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
 }
 
 decode(){
@@ -35,11 +36,11 @@ decode(){
 
 delete(){
     rowid="$(cut -f1 < /dev/stdin)"
-    sqlite3 "$dbpath" "DELETE from clipboard WHERE rowid = ${rowid}"
+    sqlite3 "$dbpath" "DELETE FROM clipboard WHERE rowid = ${rowid}"
 }
 
 wipe() {
-    sqlite3 "$dbpath" 'DELETE from clipboard'
+    sqlite3 "$dbpath" 'DELETE FROM clipboard'
 }
 
 help() {
