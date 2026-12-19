@@ -20,7 +20,7 @@ store() {
 }
 
 list() {
-    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(content, char(10), ' '))) FROM clipboard ORDER BY date DESC"
+    sqlite3 -list "$dbpath" "SELECT concat(rowid, char(9), ltrim(replace(replace(content, char(10), ' '), char(9), ' '))) FROM clipboard ORDER BY date DESC"
 }
 
 decode(){
@@ -64,7 +64,7 @@ Usage: cliphist-sqlite3 [command]
     WARNING: The script does not support images, so please make sure to run wl-paste with --type text !!!
 
   list - list history entries, ordered by the most recent. The output format is ENTRY_ID + TAB + content.
-    Newlines are replaced with spaces.
+    Tabs and newlines are replaced with spaces.
 
   decode - will read stdin, split it by TAB, take the first field as entry ID, and output the content of this entry unmodified.
     Meant to be used as follows:
