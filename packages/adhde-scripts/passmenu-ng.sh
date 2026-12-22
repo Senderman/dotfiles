@@ -2,36 +2,89 @@
 
 shopt -s nullglob globstar
 
-menu_name="Get password"
+print_password() {
+    pass show "$1"
+}
 
-typeit=0
-if [[ $1 == "--type" ]]; then
-    typeit=1
-    shift
-fi
+print_username() {
+    set -x
+    pass "$1" | rg 'username:\s+' -r ''
+    set +x
+}
 
-passcmd="pass"
-if [[ $1 == "otp" ]]; then
-  menu_name="Get OTP code"
-  passcmd="pass otp"
-fi
+print_otp() {
+    pass otp "$1"
+}
 
-extraction_cmd="cat"
-if [[ $1 == "user" ]]; then
-  menu_name="Get username"
-  extraction_cmd='sed 2p;d'
-fi
-
-if [[ -n $WAYLAND_DISPLAY ]]; then
+if [ -n "$WAYLAND_DISPLAY" ]; then
   xdotool="wtype -"
   dmenu="fuzzel -d"
-elif [[ -n $DISPLAY ]]; then
+elif [ -n "$DISPLAY" ]; then
     xdotool="xdotool type --clearmodifiers --file -"
     dmenu="rofi -dmenu"
 else
     echo "Error: No Wayland or X11 display detected" >&2
     exit 1
 fi
+
+case "$1" in
+    password)
+        menu_name="Get password"
+        passcmd="print_password"
+    ;;
+    username)
+        menu_name="Get username"
+        passcmd="print_username"
+    ;;
+    otp)
+        menu_name="Get OTP code"
+        passcmd="print_otp"
+    ;;
+    *)
+    cat << EOF
+passmenu-ng - rewrite of https://git.zx2c4.com/password-store/tree/contrib/dmenu/passmenu
+
+A shell script to extract data from zx2c4's pass and type it in the current window via xdotool/wtype
+
+Usage: passmenu-ng [command]
+Commands are:
+  password - type password
+  username - type username
+  otp      - type otp result
+
+Encrypted password format
+
+  The first line should always be the password itself. It is extracted via 'pass show' which reads only the first line
+
+  The line with username should always start with username: followed by a space, and then a username. For example:
+  username: John Smith
+
+  The line with otp secret should start with otpauth:// as required by pass-otp extention.
+
+  You can omit lines that you don't need (e.g. you can omit password and username and keep only otp, or keep only username).
+  Other lines would be ignored, and you are allowed to add as many as needed.
+  Example of a valid password file:
+
+  MyCoolPassword123
+  extra content
+  username: John Smith
+  also extra content
+  otpauth://totp/coolsite:johnsmith?secret=xxxxxx&period=30&digits=6&issuer=coolsite
+
+Requirements:
+  
+  For all:
+    pass, pass-otp extention, ripgrep (used to extract username)
+
+  For X11:
+    rofi, xdotool
+
+  For Wayland:
+    fuzzel, wtype
+    
+EOF
+exit 0
+esac
 
 prefix=${PASSWORD_STORE_DIR-~/.password-store}
 password_files=( "$prefix"/**/*.gpg )
@@ -42,8 +95,5 @@ password=$(printf '%s\n' "${password_files[@]}" | $dmenu --mesg "${menu_name}")
 
 [[ -n $password ]] || exit
 
-if [[ $typeit -eq 0 ]]; then
-    $passcmd show -c "$password" 2>/dev/null
-else
-    $passcmd show "$password" | $extraction_cmd | { IFS= read -r pass; printf %s "$pass"; } | $xdotool
-fi
+$passcmd "$password" | { IFS= read -r pass; printf %s "$pass"; } | $xdotool
+

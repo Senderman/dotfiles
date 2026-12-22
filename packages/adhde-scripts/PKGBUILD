@@ -1,13 +1,17 @@
 # Maintainer: Doletov Fyodor <doletov.fyodor@yandex.ru>
 pkgname=adhde-scripts
-pkgver=1.0.9
+pkgver=1.0.10
 pkgrel=1
 pkgdesc="Scripts for ADHDE"
 arch=("any")
 url="https://github.com/Senderman/dotfiles"
 license=("MIT")
-depends=("fuzzel" "s6" "execline" "s6-rc" "s6-frontend")
 optdepends=(
+    's6: usertree command'
+    'execline: usertree, transmission-torrent-complete commands'
+    's6-rc: usertree command'
+    's6-frontend: usertree command'
+    'fuzzel: passmenu-ng, cliphist-sqlite3, powermenu, mango-layouts commands'
     'mangowm: mango-layouts command'
     'wl-clipboard: cliphist-sqlite3 command'
     'sqlite: cliphist-sqlite3 command'
@@ -16,7 +20,7 @@ optdepends=(
     'pass-otp: passmenu-ng command'
     'transmission-cli: transmission-torrent-complete command'
     'libnotify: transmission-torrent-complete, translate commands'
-    'go-yq: tvfars script'
+    'go-yq: tvfars command'
 )
 
 source=(
@@ -35,7 +39,7 @@ source=(
 sha256sums=('6618d0d1c861704ed929a091094b9fdf86be5fcc6cd937f4a9e7de229a50dac8'
             'ee37f4f8485d5c2dc41f2e8094bba323d67267067e774e156eb612d9afb8da15'
             'ec1ced4cf163484a3a5a983a4e2c2ae641356de6e408a7cd5dfa09e5e787fa18'
-            'a4191fbee0ea6340b19dae18bfd7eae7ed833e1efac5a4d2225a7852c7e9972c'
+            '137558498199768a384662f6fd42aa63e901ba4f36da6b0a7f7d288a92265033'
             'fb082d34e6b0140a984464f597f5928f532b9a4633943000dbcafc31562b7dac'
             '6b6e3fbadf88b41dcc213ea1457915fb4cf71fc7779ab9f1d20abd7a3c965b09'
             '104241b032b16ca84ba48727cef0162f89e3a5f320e74bf3018d764326065d19'
