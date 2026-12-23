@@ -7,9 +7,7 @@ print_password() {
 }
 
 print_username() {
-    set -x
-    pass "$1" | rg 'username:\s+' -r ''
-    set +x
+    pass show "$1" | rg '^[Uu]sername:\s+' -r ''
 }
 
 print_otp() {
