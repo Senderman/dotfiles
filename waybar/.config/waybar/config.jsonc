@@ -1,6 +1,7 @@
 // -*- mode: jsonc -*-
 {
     "height": 28,
+    "layer": "top",
     "modules-left": [
         "image",
         "mango/workspaces",
