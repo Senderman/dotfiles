@@ -7,7 +7,13 @@ print_password() {
 }
 
 print_username() {
-    pass show "$1" | rg '^[Uu]sername:\s+' -r ''
+    # I was excommunicated from the Holy Church of POSIX for this
+    while read -r line; do
+        if [[ "$line" =~ ^[Uu]sername:\ .* ]]; then
+            printf '%s' "${line#*sername: }"
+            break
+        fi
+    done < <(pass show "$1")
 }
 
 print_otp() {
@@ -72,7 +78,7 @@ Encrypted password format
 Requirements:
   
   For all:
-    pass, pass-otp extention, ripgrep (used to extract username)
+    pass, pass-otp extention
 
   For X11:
     rofi, xdotool
