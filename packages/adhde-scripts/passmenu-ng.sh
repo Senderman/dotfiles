@@ -58,10 +58,14 @@ Commands are:
 
 Encrypted password format
 
-  The first line should always be the password itself. It is extracted via 'pass show' which reads only the first line
+  The first line should always be the password itself.
 
-  The line with username should always start with username: followed by a space, and then a username. For example:
+  The line with username should always start with 'username:' or 'Username:' followed by a space, and then by a username. For example:
   username: John Smith
+  or
+  Username: John Smith
+  This convention is supported by different applications such as QTPass and Android Password Store, and also encouraged by pass' author himself.
+  See "Data Organization" paragraph at https://www.passwordstore.org.
 
   The line with otp secret should start with otpauth:// as required by pass-otp extention.
 
@@ -73,7 +77,7 @@ Encrypted password format
   extra content
   username: John Smith
   also extra content
-  otpauth://totp/coolsite:johnsmith?secret=xxxxxx&period=30&digits=6&issuer=coolsite
+  otpauth://totp/coolsite:johnsmith?secret=xxxxxx&period=30&digits=6&issuer=coolsite&algorithm=SHA1
 
 Requirements:
   
