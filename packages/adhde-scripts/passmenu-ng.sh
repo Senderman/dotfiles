@@ -10,7 +10,7 @@ print_username() {
     # I was excommunicated from the Holy Church of POSIX for this
     while read -r line; do
         if [[ "$line" =~ ^[Uu]sername:\ .* ]]; then
-            printf '%s' "${line#*sername: }"
+            printf '%s' "${line#[Uu]sername: }"
             break
         fi
     done < <(pass show "$1")
