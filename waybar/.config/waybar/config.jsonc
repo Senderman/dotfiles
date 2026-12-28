@@ -120,7 +120,7 @@
         "drawer": {}
     },
     "network#main": {
-        "format-wifi": "   ({signalStrength}%)",
+        "format-wifi": "   ({signalStrength})",
         "format-ethernet": " {ifname}",
         "tooltip-format": "{ifname} {ipaddr}/{cidr} via {gwaddr}",
         "tooltip-format-wifi": "{essid} {ifname} {ipaddr}/{cidr} via {gwaddr}",
@@ -147,7 +147,7 @@
         "tooltip-format-off": "",
         "tooltip-format-on": "",
         "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias} ({device_battery_percentage}%) - {device_address}"
+        "tooltip-format-enumerate-connected": "{device_alias} ({device_battery_percentage}) - {device_address}"
     },
 
     "group/loadgroup": {
@@ -158,11 +158,11 @@
         ]
     },
     "cpu": {
-        "format": "  {usage}%",
+        "format": "  {usage}",
         "on-click": "footclient btop"
     },
     "memory": {
-        "format": "  {percentage}% / {swapPercentage}%",
+        "format": "  {percentage} / {swapPercentage}",
         "on-click": "footclient btop",
         "tooltip-format": "RAM {used}GiB / Swap {swapUsed}GiB"
     },
@@ -175,8 +175,8 @@
         ]
     },
     "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-bluetooth": "{volume}% {icon} ",
+        "format": "{icon}  {volume}",
+        "format-bluetooth": "{volume} {icon} ",
         "format-bluetooth-muted": "󰸈 M",
         "format-muted": "󰸈 M",
         "format-source-muted": "",
@@ -193,7 +193,7 @@
     },
     "wireplumber": {
         "node-type": "Audio/Source",
-        "format": "󰍬 {volume}%",
+        "format": "󰍬 {volume}",
         "format-muted": "󰍭 M",
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     },
@@ -207,7 +207,7 @@
         "drawer": {}
     },
     "backlight": {
-        "format": "󰖨  {percent}%",
+        "format": "󰖨  {percent}",
         "tooltip": false
     },
     "battery": {
@@ -215,10 +215,10 @@
             "warning": 40,
             "critical": 30
         },
-        "format": "{icon}  {capacity}%",
-        "format-full": "{icon}  {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-charging": " {capacity}%",
+        "format": "{icon}  {capacity}",
+        "format-full": "{icon}  {capacity}",
+        "format-plugged": " {capacity}",
+        "format-charging": " {capacity}",
         "format-icons": ["", "", "", "", ""],
         "tooltip": false
     },
