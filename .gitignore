@@ -23,3 +23,9 @@ sunshine/.config/sunshine/*
 
 packages/*/*.pkg.tar.zst
 packages/*/*/
+
+wallpapers/*
+!wallpapers/Pictures/Wallpapers/adhde.png
+!wallpapers/Pictures/Wallpapers/adhde2.png
+!wallpapers/Pictures/Wallpapers/Artix.png
+
