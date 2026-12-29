@@ -7,7 +7,7 @@ local M = {}
 
 M.base46 = {
 	theme = "material-deep-ocean",
-  transparency = true
+    transparency = true,
 
 	-- hl_override = {
 	-- 	Comment = { italic = true },
@@ -20,6 +20,6 @@ M.base46 = {
 --       tabufline = {
 --          lazyload = false
 --      }
---}
+-- }
 
 return M
