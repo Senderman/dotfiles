@@ -103,9 +103,8 @@
                             pane: Split(
                                 direction: Vertical,
                                 panes: [
-                                    (size: "48%", pane: Pane(AlbumArt)),
-                                    (size: "4%",  pane: Pane(Empty())),
-                                    (size: "48%", pane: Pane(Cava)),
+                                    (size: "70%", pane: Pane(AlbumArt)),
+                                    (size: "30%", pane: Pane(Cava)),
                                 ]
                             ),
                         ),
